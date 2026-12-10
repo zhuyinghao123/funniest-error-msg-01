@@ -7,6 +7,9 @@ and also prints it to stdout.
 
 import os
 
+# Error 408 is the HTTP "Request Timeout" code: the joke maps an
+# unanswered message onto a timeout, so the code and the human
+# behaviour line up.
 SENTENCE = 'Error 408: Reply timeout — the human read the message, meant to answer, and has now forgotten it entirely (ERR_READ_408).'
 
 
