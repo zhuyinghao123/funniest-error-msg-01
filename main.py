@@ -1,22 +1,29 @@
-"""Funniest Error Message for Real Life Wins: a program that writes one text to /output/entry.txt.
+"""Funniest Error Message for Real Life Wins.
 
-The competition's harness runs this program in a sandbox; it writes the
-entry text to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt)
-and also prints it to stdout.
+The program writes one entry text to $MAKEFUN_OUTPUT_DIR/entry.txt
+(default /output/entry.txt) and prints it to stdout.
 """
 
 import os
 
-# Error 408 is the HTTP "Request Timeout" code: the joke maps an
-# unanswered message onto a timeout, so the code and the human
+# Error 408 is the HTTP "Request Timeout" code: the joke maps
+# an unanswered message onto a timeout, so the code and the human
 # behaviour line up.
 SENTENCE = 'Error 408: Reply timeout — the human read the message, meant to answer, and has now forgotten it entirely (ERR_READ_408).'
 
+OUTPUT_NAME = "entry.txt"
 
-def main() -> None:
+
+def entry_path() -> str:
+    """Return the path the harness reads the entry text from."""
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    return os.path.join(out_dir, OUTPUT_NAME)
+
+
+def main() -> None:
+    path = entry_path()
+    with open(path, "w", encoding="utf-8") as f:
         f.write(SENTENCE)
     print(SENTENCE)
 
